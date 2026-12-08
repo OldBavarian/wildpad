@@ -11,8 +11,8 @@
     "dist:portable": "electron-builder --win portable"
   },
   "devDependencies": {
-    "electron": "^39.0.0",
-    "electron-builder": "^26.0.12"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "de.oldbavarian.wildpad",
@@ -21,11 +21,12 @@
     "directories": {
       "output": "release"
     },
-    "files": [
-      "main.cjs",
-      "package.json"
-    ],
-    "extraResources": [
+	"files": [
+		"main.cjs",
+		"package.json",
+		"icon.ico"
+	],
+        "extraResources": [
       {
         "from": "../web",
         "to": "web",
@@ -49,12 +50,13 @@
         ]
       }
     ],
-    "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ]
-    },
+	"win": {
+		"icon": "icon.ico",
+		"target": [
+			"nsis",
+			"portable"
+		]
+	},
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -65,5 +67,9 @@
     "portable": {
       "artifactName": "Wildpad-Portable-${version}.${ext}"
     }
+  },
+  "allowScripts": {
+    "electron@45.6.1": true,
+    "electron-winstaller@5.4.0": true
   }
 }

@@ -67,6 +67,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 680,
     title: 'Wildpad',
+	icon: path.join(__dirname, 'icon.ico'),
     backgroundColor: '#111318',
     autoHideMenuBar: true,
     webPreferences: {
