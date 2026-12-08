@@ -6,3 +6,6 @@ release/
 tools/zadig*.exe
 firmware/wildpad.bin
 .ci/
+# Electron desktop build
+desktop/node_modules/
+desktop/release/
