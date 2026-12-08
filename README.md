@@ -10,6 +10,10 @@ most knob clicks as soon as you turn it with any speed, and its app can only ass
 key per button. Wildpad replaces both. One Wildpad firmware runs all of these pads,
 and one it doesn't know yet is set up by pressing its keys once.
 
+## Windows desktop app
+
+The same setup interface is also available as an offline Windows desktop app. It uses Electron to run the existing `web/` interface locally and keeps the existing WebHID/WebUSB device protocol. See [`desktop/README.md`](desktop/README.md) for build instructions.
+
 ## What you get
 
 - **No lost clicks.** The knob is read in a 4 kHz timer interrupt, independent of USB,

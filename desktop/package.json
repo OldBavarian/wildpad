@@ -1,0 +1,69 @@
+{
+  "name": "wildpad-desktop",
+  "version": "1.0.0",
+  "description": "Offline Windows desktop app for configuring Wildpad macropads",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "de.oldbavarian.wildpad",
+    "productName": "Wildpad",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web",
+        "to": "web",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../docs",
+        "to": "docs",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../firmware",
+        "to": "firmware",
+        "filter": [
+          "wildpad.bin",
+          "build/wildpad.bin"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Wildpad"
+    },
+    "portable": {
+      "artifactName": "Wildpad-Portable-${version}.${ext}"
+    }
+  }
+}
